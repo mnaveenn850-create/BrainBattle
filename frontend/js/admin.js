@@ -2,8 +2,10 @@
 // BRAIN BATTLE - ADMIN DASHBOARD
 // =====================================
 
-// Use a unique variable name to avoid conflicts.
-const DASHBOARD_API_URL = "http://localhost:5000/api";
+// DEPLOYED BACKEND API
+const DASHBOARD_API_URL =
+    "https://brainbattle-i8m8.onrender.com/api";
+
 
 // =====================================
 // ADMIN AUTHENTICATION
@@ -18,26 +20,36 @@ const adminData =
     sessionStorage.getItem("adminData");
 
 if (!adminToken || !adminData) {
+
     window.location.replace("../login.html");
+
 }
+
 
 // =====================================
 // DISPLAY ADMIN NAME
 // =====================================
 
 try {
+
     const admin = JSON.parse(adminData);
 
     const adminName = document.getElementById("adminName");
 
     if (adminName && admin.username) {
+
         adminName.textContent = admin.username;
+
     }
 
 } catch (error) {
+
     console.error("Admin data error:", error);
+
     window.location.replace("../login.html");
+
 }
+
 
 // =====================================
 // API REQUEST
@@ -49,6 +61,7 @@ async function dashboardApiRequest(endpoint) {
         `${DASHBOARD_API_URL}${endpoint}`,
         {
             method: "GET",
+
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${adminToken}`
@@ -59,11 +72,17 @@ async function dashboardApiRequest(endpoint) {
     const result = await response.json();
 
     if (!response.ok) {
-        throw new Error(result.message || "Request failed.");
+
+        throw new Error(
+            result.message || "Request failed."
+        );
+
     }
 
     return result;
+
 }
+
 
 // =====================================
 // EXTRACT ARRAY
@@ -72,19 +91,27 @@ async function dashboardApiRequest(endpoint) {
 function dashboardExtractArray(result, property) {
 
     if (Array.isArray(result)) {
+
         return result;
+
     }
 
     if (Array.isArray(result[property])) {
+
         return result[property];
+
     }
 
     if (Array.isArray(result.data)) {
+
         return result.data;
+
     }
 
     return [];
+
 }
+
 
 // =====================================
 // LOAD DASHBOARD STATISTICS
@@ -92,9 +119,32 @@ function dashboardExtractArray(result, property) {
 
 async function loadDashboardStatistics() {
 
+    // Run only on the dashboard page.
+
+    const totalCompetitionsElement =
+        document.getElementById("totalCompetitions");
+
+    const totalTeamsElement =
+        document.getElementById("totalTeams");
+
+    const activeCompetitionsElement =
+        document.getElementById("activeCompetitions");
+
+    if (
+        !totalCompetitionsElement ||
+        !totalTeamsElement ||
+        !activeCompetitionsElement
+    ) {
+
+        return;
+
+    }
+
+
     try {
 
         // Load competitions.
+
         const competitionResult =
             await dashboardApiRequest("/competitions");
 
@@ -104,19 +154,27 @@ async function loadDashboardStatistics() {
                 "competitions"
             );
 
-        // Calculate total competitions.
-        document.getElementById("totalCompetitions").textContent =
+
+        // Total competitions.
+
+        totalCompetitionsElement.textContent =
             competitions.length;
 
-        // Calculate active competitions.
+
+        // Active competitions.
+
         const activeCount = competitions.filter(item =>
+
             String(item.status).toLowerCase() === "active"
+
         ).length;
 
-        document.getElementById("activeCompetitions").textContent =
+        activeCompetitionsElement.textContent =
             activeCount;
 
-        // Load teams separately for each competition.
+
+        // Load teams.
+
         let totalTeamCount = 0;
 
         for (const competition of competitions) {
@@ -131,41 +189,60 @@ async function loadDashboardStatistics() {
             );
 
             totalTeamCount += teams.length;
+
         }
 
+
         // Display registered teams.
-        document.getElementById("totalTeams").textContent =
+
+        totalTeamsElement.textContent =
             totalTeamCount;
 
-        console.log("Dashboard statistics loaded successfully.");
+
+        console.log(
+            "Dashboard statistics loaded successfully."
+        );
+
 
     } catch (error) {
 
-        console.error("Dashboard Statistics Error:", error);
+        console.error(
+            "Dashboard Statistics Error:",
+            error
+        );
 
     }
+
 }
+
 
 // =====================================
 // MOBILE SIDEBAR TOGGLE
 // =====================================
 
-const menuToggle = document.getElementById("sidebarToggle");
-const sidebar = document.querySelector(".admin-sidebar");
+const menuToggle =
+    document.getElementById("sidebarToggle");
+
+const sidebar =
+    document.querySelector(".admin-sidebar");
 
 if (menuToggle && sidebar) {
 
     menuToggle.addEventListener("click", function () {
+
         sidebar.classList.toggle("show");
+
     });
 
 }
+
 
 // =====================================
 // ADMIN LOGOUT
 // =====================================
 
-const logoutButton = document.getElementById("logoutButton");
+const logoutButton =
+    document.getElementById("logoutButton");
 
 if (logoutButton) {
 
@@ -174,7 +251,9 @@ if (logoutButton) {
         event.preventDefault();
 
         if (!confirm("Are you sure you want to logout?")) {
+
             return;
+
         }
 
         localStorage.removeItem("adminToken");
@@ -189,8 +268,14 @@ if (logoutButton) {
 
 }
 
+
 // =====================================
 // INITIAL LOAD
 // =====================================
 
 loadDashboardStatistics();
+
+
+// =====================================
+// END
+// =====================================
