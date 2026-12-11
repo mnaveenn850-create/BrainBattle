@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">StudentDetails</string>
+    <string name="department_bca">Department: BCA</string>
+    <string name="name_naveen_m">Name: Naveen M</string>
+    <string name="student_details">STUDENT DETAILS</string>
+    <string name="year_iii_year">Year: III Year</string>
+</resources>
