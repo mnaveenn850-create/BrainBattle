@@ -3,7 +3,7 @@
 // Backend Authentication
 // =====================================
 
-const API_URL = "http://localhost:5000/api/auth/login";
+const API_URL = "https://brainbattle-i8m8.onrender.com/api/auth/login";
 
 const loginForm = document.getElementById("adminLoginForm");
 
@@ -16,7 +16,6 @@ const loginMessage = document.getElementById("loginMessage");
 const loginButton = document.getElementById("loginButton");
 
 const rememberMe = document.getElementById("rememberMe");
-
 
 // =====================================
 // SHOW / HIDE PASSWORD
@@ -39,7 +38,6 @@ togglePassword.addEventListener("click", function () {
 
 });
 
-
 // =====================================
 // DISPLAY MESSAGE
 // =====================================
@@ -51,7 +49,6 @@ function showMessage(message, type) {
     loginMessage.className = "login-message " + type;
 
 }
-
 
 // =====================================
 // ADMIN LOGIN
@@ -78,7 +75,6 @@ loginForm.addEventListener("submit", async function (event) {
 
     }
 
-    // Disable button while logging in
     loginButton.disabled = true;
 
     loginButton.innerHTML = `
@@ -88,7 +84,6 @@ loginForm.addEventListener("submit", async function (event) {
 
     try {
 
-        // Send credentials to backend
         const response = await fetch(API_URL, {
 
             method: "POST",
@@ -117,7 +112,6 @@ loginForm.addEventListener("submit", async function (event) {
 
         }
 
-        // Store token based on Remember Me selection
         if (rememberMe.checked) {
 
             localStorage.setItem("adminToken", data.token);
@@ -143,7 +137,6 @@ loginForm.addEventListener("submit", async function (event) {
             "success"
         );
 
-        // Redirect to admin dashboard
         setTimeout(() => {
 
             window.location.href = "admin/dashboard.html";
