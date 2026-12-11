@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Team Management | BRAIN BATTLE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/teams.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+
+            <div>
+                <h4>BRAIN BATTLE</h4>
+                <span>ADMIN PANEL</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="competition.html" class="sidebar-link">
+                <i class="bi bi-trophy"></i>
+                <span>Competitions</span>
+            </a>
+
+            <a href="rounds.html" class="sidebar-link">
+                <i class="bi bi-layers"></i>
+                <span>Round Management</span>
+            </a>
+
+            <a href="questions.html" class="sidebar-link">
+                <i class="bi bi-question-circle"></i>
+                <span>Questions</span>
+            </a>
+
+            <a href="teams.html" class="sidebar-link active">
+                <i class="bi bi-people"></i>
+                <span>Teams</span>
+            </a>
+
+            <a href="results.html" class="sidebar-link">
+                <i class="bi bi-bar-chart"></i>
+                <span>Results</span>
+            </a>
+
+            <a href="../rules.html" class="sidebar-link">
+                <i class="bi bi-journal-text"></i>
+                <span>Quiz Rules</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-button" id="logoutButton">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h5>Team Management</h5>
+                    <p>Register and manage competition teams</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>Admin Account</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="admin-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <span class="page-label">TEAM CONTROL CENTER</span>
+                    <h2>Manage Teams</h2>
+                    <p>
+                        Register teams, manage members and track qualification status.
+                    </p>
+                </div>
+
+                <button class="btn btn-primary add-team-button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#teamModal"
+                        id="addTeamButton">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Register New Team
+
+                </button>
+
+            </div>
+
+
+            <!-- COMPETITION SELECTOR -->
+            <div class="competition-selector-card">
+
+                <div class="selector-icon">
+                    <i class="bi bi-trophy"></i>
+                </div>
+
+                <div class="selector-content">
+                    <label for="competitionSelect">Select Competition</label>
+
+                    <select id="competitionSelect" class="form-select">
+                        <option value="">Loading competitions...</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-light refresh-button" id="refreshTeams">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="team-stats-grid">
+
+                <div class="team-stat-card">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Teams</span>
+                        <h3 id="totalTeams">0</h3>
+                    </div>
+                </div>
+
+
+                <div class="team-stat-card">
+                    <div class="stat-icon orange">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+
+                    <div>
+                        <span>Registered</span>
+                        <h3 id="registeredTeams">0</h3>
+                    </div>
+                </div>
+
+
+                <div class="team-stat-card">
+                    <div class="stat-icon green">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+
+                    <div>
+                        <span>Qualified</span>
+                        <h3 id="qualifiedTeams">0</h3>
+                    </div>
+                </div>
+
+
+                <div class="team-stat-card">
+                    <div class="stat-icon red">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </div>
+
+                    <div>
+                        <span>Eliminated</span>
+                        <h3 id="eliminatedTeams">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- TEAM TABLE -->
+            <div class="content-card">
+
+                <div class="content-card-header">
+
+                    <div>
+                        <h5>Registered Teams</h5>
+                        <p>View and manage all teams in this competition.</p>
+                    </div>
+
+                    <div class="table-controls">
+
+                        <div class="search-box">
+                            <i class="bi bi-search"></i>
+
+                            <input type="text"
+                                   id="searchTeam"
+                                   placeholder="Search teams...">
+                        </div>
+
+                        <select id="statusFilter" class="form-select status-filter">
+                            <option value="all">All Status</option>
+                            <option value="registered">Registered</option>
+                            <option value="qualified">Qualified</option>
+                            <option value="eliminated">Eliminated</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table team-table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>TEAM NAME</th>
+                                <th>TEAM CODE</th>
+                                <th>MEMBERS</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="teamTableBody">
+
+                            <tr>
+                                <td colspan="6" class="loading-cell">
+                                    <div class="spinner-border spinner-border-sm text-primary"></div>
+                                    Loading teams...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="table-footer">
+                    <span id="teamCount">Showing 0 teams</span>
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION CARD -->
+            <div class="team-info-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-info-circle-fill"></i>
+                </div>
+
+                <div>
+                    <h6>Team Registration Guidelines</h6>
+
+                    <p>
+                        Each team must contain a minimum of 2 members and a maximum
+                        of 4 members. Every registered team receives a unique team
+                        code for identification during the competition.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT TEAM MODAL -->
+<div class="modal fade" id="teamModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title" id="teamModalLabel">
+                        Register New Team
+                    </h5>
+
+                    <p>Add team information and team members.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+
+            <form id="teamForm">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="teamId">
+
+                    <!-- TEAM NAME -->
+                    <div class="mb-4">
+
+                        <label for="teamName" class="form-label">
+                            Team Name <span class="required">*</span>
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="teamName"
+                               placeholder="Enter team name"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+
+                    <!-- MEMBERS HEADING -->
+                    <div class="members-heading">
+
+                        <div>
+                            <h6>Team Members</h6>
+                            <p>Add between 2 and 4 members.</p>
+                        </div>
+
+                        <span class="member-counter" id="memberCounter">
+                            0 / 4 Members
+                        </span>
+
+                    </div>
+
+
+                    <!-- MEMBER INPUTS -->
+                    <div id="membersContainer">
+
+                        <!-- JavaScript adds member fields here -->
+
+                    </div>
+
+
+                    <button type="button"
+                            class="btn btn-outline-primary add-member-button"
+                            id="addMemberButton">
+
+                        <i class="bi bi-plus-circle"></i>
+                        Add Another Member
+
+                    </button>
+
+
+                    <!-- MESSAGE -->
+                    <div id="formMessage" class="form-message"></div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="saveTeamButton">
+
+                        <i class="bi bi-check-circle"></i>
+                        Save Team
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- VIEW TEAM MODAL -->
+<div class="modal fade" id="viewTeamModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title">Team Details</h5>
+                    <p>Team information and member details.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body" id="teamDetailsContent">
+                <!-- JavaScript displays team details here -->
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../js/admin.js"></script>
+<script src="../js/teams.js"></script>
+
+</body>
+</html>

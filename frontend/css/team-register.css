@@ -1,0 +1,479 @@
+/* ==========================================
+   BRAIN BATTLE - TEAM REGISTRATION
+========================================== */
+
+:root {
+    --primary: #155eef;
+    --primary-dark: #1045b5;
+    --navy: #102a56;
+    --dark: #172b4d;
+    --text: #53657f;
+    --light-bg: #f5f8fd;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --success: #16a34a;
+}
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--light-bg);
+    color: var(--dark);
+}
+
+/* NAVBAR */
+
+.navbar {
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    color: var(--navy);
+    letter-spacing: -0.7px;
+}
+
+.navbar-brand span {
+    color: var(--primary);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text);
+    margin: 0 8px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+}
+
+.navbar .btn-outline-primary {
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-weight: 600;
+}
+
+/* REGISTRATION SECTION */
+
+.registration-section {
+    padding: 65px 0 80px;
+    min-height: 85vh;
+}
+
+.registration-heading {
+    max-width: 650px;
+    margin: 0 auto 38px;
+}
+
+.section-label {
+    display: inline-block;
+    background: #e8f0ff;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    margin-bottom: 15px;
+}
+
+.registration-heading h1 {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.registration-heading p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* REGISTRATION CARD */
+
+.registration-card {
+    max-width: 900px;
+    margin: auto;
+    background: var(--white);
+    padding: 38px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(16, 42, 86, 0.06);
+}
+
+.card-header-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header-section h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+
+.card-header-section p {
+    color: var(--text);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* FORM */
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 9px;
+}
+
+.form-label span {
+    color: #dc2626;
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+    border: 1px solid #d7dfeb;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: var(--dark);
+    box-shadow: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.10);
+}
+
+.form-control::placeholder {
+    color: #9aa8bb;
+}
+
+.form-text {
+    display: block;
+    color: #8290a5;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* MEMBERS HEADING */
+
+.members-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 35px 0 20px;
+}
+
+.members-heading h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.members-heading p {
+    color: var(--text);
+    font-size: 13px;
+    margin: 0;
+}
+
+.member-count {
+    background: #e8f0ff;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* MEMBER CARD */
+
+.member-card {
+    background: #f9fbff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.member-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.member-card-header h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+}
+
+.remove-member-btn {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.remove-member-btn:hover {
+    background: #fecaca;
+}
+
+/* ADD MEMBER BUTTON */
+
+.btn-add-member {
+    background: #eef4ff;
+    border: 1px dashed var(--primary);
+    color: var(--primary);
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.btn-add-member:hover {
+    background: #dce8ff;
+    color: var(--primary-dark);
+}
+
+.btn-add-member:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.registration-note {
+    color: #8290a5;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* TERMS */
+
+.terms-check {
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+.terms-check .form-check-input {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.terms-check .form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.terms-check .form-check-label {
+    color: var(--text);
+    font-size: 13px;
+    margin-left: 5px;
+}
+
+/* REGISTER BUTTON */
+
+.btn-register {
+    width: 100%;
+    min-height: 50px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-register:hover {
+    background: var(--primary-dark);
+}
+
+.btn-register:disabled {
+    background: #8baef5;
+    cursor: not-allowed;
+}
+
+.login-note {
+    text-align: center;
+    color: #8290a5;
+    font-size: 12px;
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+/* ALERT */
+
+#messageBox {
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 13px 16px;
+}
+
+/* SUCCESS SECTION */
+
+.success-section {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+    background: #dcfce7;
+    color: var(--success);
+    border-radius: 50%;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.success-section h3 {
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.success-section > p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.team-code-box {
+    max-width: 380px;
+    margin: 28px auto;
+    padding: 25px;
+    background: #f0f5ff;
+    border: 1px dashed var(--primary);
+    border-radius: 12px;
+}
+
+.team-code-box span {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.team-code-box h2 {
+    color: var(--primary);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.team-code-box p {
+    color: var(--text);
+    font-size: 12px;
+    margin: 0;
+}
+
+.success-section .btn {
+    margin: 5px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-home {
+    display: block;
+    margin-top: 25px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+.registration-footer {
+    background: var(--navy);
+    padding: 22px 0;
+}
+
+.registration-footer p {
+    color: #c5d2e8;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .registration-section {
+        padding: 45px 0 55px;
+    }
+
+    .registration-heading h1 {
+        font-size: 30px;
+    }
+
+    .registration-card {
+        padding: 25px 18px;
+    }
+
+    .members-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .member-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .registration-heading h1 {
+        font-size: 26px;
+    }
+
+    .registration-heading p {
+        font-size: 13px;
+    }
+
+    .registration-card {
+        padding: 22px 15px;
+    }
+
+    .team-code-box h2 {
+        font-size: 28px;
+    }
+
+    .success-section .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+}

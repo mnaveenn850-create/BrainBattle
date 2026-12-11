@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BRAIN BATTLE | Projector Display</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/projector.css">
+
+    <style>
+        .presentation-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .presentation-button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .presentation-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .presentation-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .start-quiz-button {
+            background: #2563eb;
+        }
+
+        .show-option-button {
+            background: #7c3aed;
+        }
+
+        .start-timer-button {
+            background: #16a34a;
+        }
+
+        .start-timer-button:disabled {
+            background: #64748b;
+        }
+
+        .pause-button {
+            background: #d97706;
+        }
+
+        .show-answer-button {
+            background: #059669;
+        }
+
+        .answer-reveal {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .option-card.correct-option {
+            border: 3px solid #16a34a !important;
+            background: #dcfce7 !important;
+        }
+
+        .option-card {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .timer-control-button {
+            padding: 11px 16px;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            background: #1e293b;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .timer-control-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .option-card.option-hidden {
+            display: none;
+        }
+
+        .question-content.question-hidden {
+            display: none;
+        }
+
+        @media (max-width: 700px) {
+            .presentation-controls {
+                gap: 6px;
+            }
+
+            .presentation-button {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .timer-controls {
+                justify-content: center;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="projector-container">
+
+        <!-- HEADER -->
+
+        <header class="projector-header">
+
+            <div class="brand-section">
+
+                <div class="brand-icon">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+
+                <div>
+                    <h1>BRAIN BATTLE</h1>
+                    <p>TECHNICAL QUIZ COMPETITION</p>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <span class="live-indicator">
+                    <span></span> LIVE DISPLAY
+                </span>
+
+                <button class="fullscreen-button" id="fullscreenButton">
+                    <i class="bi bi-fullscreen"></i>
+                    Full Screen
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- COMPETITION INFORMATION -->
+
+        <section class="competition-info">
+
+            <div class="competition-name">
+                <span>COMPETITION</span>
+                <h2 id="competitionName">BRAIN BATTLE</h2>
+            </div>
+
+            <div class="round-info">
+                <span>ROUND</span>
+                <h2 id="roundName">Waiting for Round</h2>
+            </div>
+
+            <div class="question-info">
+                <span>QUESTION</span>
+                <h2 id="questionNumber">00 / 20</h2>
+            </div>
+
+        </section>
+
+
+        <!-- QUESTION AREA -->
+
+        <main class="question-section">
+
+            <div class="question-top">
+
+                <div class="question-label">
+                    <i class="bi bi-patch-question-fill"></i>
+                    QUESTION
+                </div>
+
+                <div class="marks-badge">
+                    <i class="bi bi-star-fill"></i>
+                    <span id="questionMarks">5 MARKS</span>
+                </div>
+
+            </div>
+
+
+            <div class="question-content question-hidden" id="questionContent">
+
+                <h1 id="questionText">
+                    Welcome to BRAIN BATTLE!
+                </h1>
+
+            </div>
+
+
+            <!-- OPTIONS -->
+
+            <div class="options-grid">
+
+                <div class="option-card option-hidden" id="optionCardA">
+                    <div class="option-letter">A</div>
+                    <div class="option-text" id="optionA"></div>
+                </div>
+
+                <div class="option-card option-hidden" id="optionCardB">
+                    <div class="option-letter">B</div>
+                    <div class="option-text" id="optionB"></div>
+                </div>
+
+                <div class="option-card option-hidden" id="optionCardC">
+                    <div class="option-letter">C</div>
+                    <div class="option-text" id="optionC"></div>
+                </div>
+
+                <div class="option-card option-hidden" id="optionCardD">
+                    <div class="option-letter">D</div>
+                    <div class="option-text" id="optionD"></div>
+                </div>
+
+            </div>
+
+
+            <!-- ANSWER REVEAL -->
+
+            <div id="answerReveal" class="answer-reveal" aria-live="polite">
+                Correct Answer: <span id="correctAnswerText"></span>
+            </div>
+
+        </main>
+
+
+        <!-- PRESENTATION CONTROLS -->
+
+        <section class="presentation-controls">
+
+            <button
+                id="startQuizButton"
+                class="presentation-button start-quiz-button"
+                disabled
+            >
+                <i class="bi bi-play-fill"></i>
+                START QUIZ
+            </button>
+
+            <button
+                id="showNextOptionButton"
+                class="presentation-button show-option-button"
+                disabled
+            >
+                <i class="bi bi-plus-circle"></i>
+                SHOW NEXT OPTION
+            </button>
+
+            <button
+                id="startTimerButton"
+                class="presentation-button start-timer-button"
+                disabled
+            >
+                <i class="bi bi-stopwatch-fill"></i>
+                START TIMER
+            </button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="projector-footer">
+
+            <div class="timer-section">
+
+                <div class="timer-icon">
+                    <i class="bi bi-stopwatch-fill"></i>
+                </div>
+
+                <div>
+                    <span id="timerStatus">READY TO START</span>
+                    <h2 id="countdown">15</h2>
+                </div>
+
+            </div>
+
+
+            <div class="timer-controls">
+
+                <button
+                    id="pauseButton"
+                    class="timer-control-button pause-button"
+                    disabled
+                >
+                    <i class="bi bi-pause-fill"></i>
+                    Pause
+                </button>
+
+                <button
+                    id="showAnswerButton"
+                    class="timer-control-button show-answer-button"
+                    disabled
+                >
+                    <i class="bi bi-eye-fill"></i>
+                    Show Answer
+                </button>
+
+            </div>
+
+
+            <div class="question-navigation">
+
+                <button id="previousButton" class="navigation-button" disabled>
+                    <i class="bi bi-chevron-left"></i>
+                    Previous
+                </button>
+
+                <button id="nextButton" class="navigation-button next-button" disabled>
+                    Next Question
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+
+            </div>
+
+        </footer>
+
+
+        <!-- WAITING MESSAGE -->
+
+        <div id="waitingMessage" class="waiting-message">
+
+            <i class="bi bi-hourglass-split"></i>
+            Loading competition...
+
+        </div>
+
+    </div>
+
+
+    <script src="../js/projector.js"></script>
+
+</body>
+</html>

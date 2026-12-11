@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competition Management | BRAIN BATTLE</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <!-- Competition CSS -->
+    <link rel="stylesheet" href="../css/competition.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+
+            <div>
+                <h4>BRAIN BATTLE</h4>
+                <span>ADMIN PANEL</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="competition.html" class="sidebar-link active">
+                <i class="bi bi-trophy"></i>
+                <span>Competitions</span>
+            </a>
+
+            <a href="questions.html" class="sidebar-link">
+                <i class="bi bi-question-circle"></i>
+                <span>Questions</span>
+            </a>
+
+            <a href="results.html" class="sidebar-link">
+                <i class="bi bi-bar-chart"></i>
+                <span>Results</span>
+            </a>
+
+            <p class="menu-heading mt-4">SYSTEM</p>
+
+            <a href="../index.html" class="sidebar-link">
+                <i class="bi bi-house"></i>
+                <span>View Website</span>
+            </a>
+
+            <a href="#" class="sidebar-link" id="logoutButton">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-icon">
+                <i class="bi bi-shield-check"></i>
+            </div>
+
+            <div>
+                <strong>Admin Access</strong>
+                <small>Secure Management</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle" type="button">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h5>Competition Management</h5>
+                    <p>Manage your technical quiz competitions</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <strong id="adminUsername">Administrator</strong>
+                        <small>Super Admin</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="admin-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <span class="page-label">COMPETITION CONTROL</span>
+                    <h2>Competitions</h2>
+                    <p>Create, update and manage BRAIN BATTLE competitions.</p>
+                </div>
+
+                <button class="btn btn-primary" id="openCreateModal" type="button">
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Create Competition
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="row g-3 competition-stats">
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="bi bi-trophy"></i>
+                        </div>
+
+                        <div>
+                            <p>Total Competitions</p>
+                            <h3 id="totalCompetitions">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+
+                        <div>
+                            <p>Upcoming</p>
+                            <h3 id="upcomingCompetitions">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="bi bi-play-circle"></i>
+                        </div>
+
+                        <div>
+                            <p>Active</p>
+                            <h3 id="activeCompetitions">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+
+                        <div>
+                            <p>Completed</p>
+                            <h3 id="completedCompetitions">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- COMPETITION TABLE -->
+            <div class="content-card mt-4">
+
+                <div class="content-card-header">
+
+                    <div>
+                        <h5>Competition List</h5>
+                        <p>All registered competitions are displayed here.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="table-toolbar">
+
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="text"
+                            id="searchCompetition"
+                            placeholder="Search competitions..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="filter-box">
+
+                        <select id="statusFilter" class="form-select">
+                            <option value="all">All Status</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+
+                    <table class="table competition-table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Competition Name</th>
+                                <th>Competition Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="competitionTableBody">
+
+                            <tr>
+                                <td colspan="5" class="text-center py-4">
+                                    Loading competitions...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EMPTY / TABLE FOOTER -->
+                <div class="table-footer">
+                    <span>Competition management system</span>
+                    <span>BRAIN BATTLE</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- CREATE / EDIT COMPETITION MODAL -->
+<div
+    class="modal fade"
+    id="competitionModal"
+    tabindex="-1"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title" id="modalTitle">
+                        Create Competition
+                    </h5>
+
+                    <p class="mb-0 text-muted small">
+                        Enter the competition details below.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <form id="competitionForm">
+
+                <div class="modal-body">
+
+                    <!-- Hidden Competition ID -->
+                    <input type="hidden" id="competitionId">
+
+
+                    <!-- Competition Name -->
+                    <div class="mb-3">
+
+                        <label for="competitionName" class="form-label">
+                            Competition Name
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="competitionName"
+                            placeholder="Example: BRAIN BATTLE 2026"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Competition Date -->
+                    <div class="mb-3">
+
+                        <label for="competitionDate" class="form-label">
+                            Competition Date
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="competitionDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Competition Status -->
+                    <div class="mb-3">
+
+                        <label for="competitionStatus" class="form-label">
+                            Competition Status
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="competitionStatus"
+                            required
+                        >
+                            <option value="upcoming">Upcoming</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- Form Message -->
+                    <div
+                        id="formMessage"
+                        class="alert d-none"
+                        role="alert"
+                    ></div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="saveCompetitionButton"
+                    >
+                        Save Competition
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../js/admin.js"></script>
+<script src="../js/competition.js"></script>
+
+</body>
+</html>

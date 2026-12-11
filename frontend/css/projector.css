@@ -1,0 +1,583 @@
+/* ==========================================
+   BRAIN BATTLE - PROJECTOR DISPLAY
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef3f9;
+    color: #172554;
+}
+
+button {
+    font-family: inherit;
+}
+
+.projector-container {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 15px 25px;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 12px;
+    overflow: hidden;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.projector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: #2563eb;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.brand-section h1 {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.brand-section p {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.live-indicator span {
+    width: 9px;
+    height: 9px;
+    background: #16a34a;
+    border-radius: 50%;
+    animation: livePulse 1.2s infinite;
+}
+
+@keyframes livePulse {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.fullscreen-button {
+    padding: 10px 15px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ==========================================
+   COMPETITION INFORMATION
+========================================== */
+
+.competition-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+}
+
+.competition-info > div {
+    background: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border-left: 4px solid #2563eb;
+    min-width: 0;
+}
+
+.competition-info span {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.competition-info h2 {
+    margin-top: 5px;
+    font-size: clamp(15px, 1.7vw, 22px);
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   QUESTION SECTION
+========================================== */
+
+.question-section {
+    min-height: 0;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.question-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.question-label {
+    color: #2563eb;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.marks-badge {
+    padding: 8px 14px;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.question-content {
+    margin: 25px 0;
+}
+
+.question-content h1 {
+    color: #172554;
+    font-size: clamp(22px, 3vw, 38px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   OPTIONS
+========================================== */
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.option-card {
+    min-height: 75px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.option-letter {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.option-text {
+    font-size: clamp(15px, 1.6vw, 20px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Correct option */
+
+.option-card.correct-option {
+    border: 3px solid #16a34a !important;
+    background: #dcfce7 !important;
+    color: #166534;
+}
+
+.option-card.correct-option .option-letter {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+/* ==========================================
+   ANSWER REVEAL
+========================================== */
+
+.answer-reveal {
+    display: none;
+    margin-top: 15px;
+    padding: 13px 18px;
+    background: #dcfce7;
+    border: 2px solid #16a34a;
+    border-radius: 10px;
+    color: #166534;
+    text-align: center;
+    font-size: clamp(16px, 2vw, 23px);
+    font-weight: 900;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.projector-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.timer-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.timer-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.timer-section span {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.timer-section h2 {
+    margin-top: 3px;
+    color: #dc2626;
+    font-size: 27px;
+}
+
+/* ==========================================
+   TIMER CONTROL BUTTONS
+========================================== */
+
+.timer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.timer-control-button {
+    min-width: 125px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.timer-control-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.timer-control-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#pauseButton {
+    background: #2563eb;
+}
+
+#showAnswerButton {
+    background: #16a34a;
+}
+
+#showAnswerButton:disabled {
+    background: #64748b;
+}
+
+/* ==========================================
+   QUESTION NAVIGATION
+========================================== */
+
+.question-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navigation-button {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.navigation-button.next-button {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+.navigation-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   WAITING MESSAGE
+========================================== */
+
+.waiting-message {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(15, 23, 42, 0.95);
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    text-align: center;
+    padding: 25px;
+}
+
+.waiting-message i {
+    font-size: 45px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .projector-container {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .projector-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .timer-section {
+        margin-right: auto;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .projector-header {
+        padding: 10px;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .brand-section h1 {
+        font-size: 17px;
+    }
+
+    .brand-section p {
+        font-size: 9px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .live-indicator {
+        font-size: 9px;
+    }
+
+    .fullscreen-button {
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .competition-info {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .competition-name {
+        grid-column: 1 / -1;
+    }
+
+    .question-section {
+        padding: 13px;
+    }
+
+    .question-content {
+        margin: 15px 0;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .option-card {
+        min-height: 55px;
+        padding: 8px;
+    }
+
+    .option-letter {
+        width: 32px;
+        height: 32px;
+    }
+
+    .projector-footer {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .timer-controls {
+        order: 2;
+        width: 100%;
+    }
+
+    .question-navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .timer-control-button {
+        flex: 1;
+        min-width: 0;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+}
+
+/* ==========================================
+   SHORT PROJECTOR SCREENS
+========================================== */
+
+@media (max-height: 650px) {
+
+    .projector-container {
+        padding: 7px 12px;
+        gap: 6px;
+    }
+
+    .projector-header {
+        padding: 7px 12px;
+    }
+
+    .brand-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .competition-info > div {
+        padding: 7px 12px;
+    }
+
+    .question-section {
+        padding: 10px 18px;
+    }
+
+    .question-content {
+        margin: 10px 0;
+    }
+
+    .option-card {
+        min-height: 48px;
+        padding: 7px 10px;
+    }
+
+    .option-letter {
+        width: 30px;
+        height: 30px;
+    }
+
+    .projector-footer {
+        padding: 7px 12px;
+    }
+
+    .timer-control-button,
+    .navigation-button {
+        padding: 8px 11px;
+    }
+
+}

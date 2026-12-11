@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Score Management | BRAIN BATTLE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/results.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+
+            <div>
+                <h5>BRAIN BATTLE</h5>
+                <span>ADMIN PANEL</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                Dashboard
+            </a>
+
+            <a href="competition.html" class="sidebar-link">
+                <i class="bi bi-trophy"></i>
+                Competitions
+            </a>
+
+            <a href="rounds.html" class="sidebar-link">
+                <i class="bi bi-layers"></i>
+                Round Management
+            </a>
+
+            <a href="questions.html" class="sidebar-link">
+                <i class="bi bi-question-circle"></i>
+                Questions
+            </a>
+
+            <a href="results.html" class="sidebar-link active">
+                <i class="bi bi-bar-chart"></i>
+                Score Management
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="logout-button" onclick="logout()">
+                <i class="bi bi-box-arrow-left"></i>
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h6>Score Management</h6>
+                    <small>Manually manage team scores</small>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>System Admin</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="admin-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="page-label">LIVE SCORE CONTROL</span>
+
+                    <h2>Manual Score Management</h2>
+
+                    <p>
+                        Award points to teams and manage competition rankings.
+                    </p>
+                </div>
+
+                <button class="btn btn-primary" id="refreshResults">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh Scores
+                </button>
+
+            </div>
+
+
+            <!-- COMPETITION AND ROUND FILTER -->
+            <div class="filter-card">
+
+                <div class="filter-heading">
+                    <i class="bi bi-funnel"></i>
+                    Competition Settings
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label for="competitionSelect" class="form-label">
+                            Select Competition
+                        </label>
+
+                        <select class="form-select" id="competitionSelect">
+                            <option value="">Loading competitions...</option>
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="roundSelect" class="form-label">
+                            Select Round
+                        </label>
+
+                        <select class="form-select" id="roundSelect">
+                            <option value="">Select a competition first</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCORE STATISTICS -->
+            <div class="results-stats-grid">
+
+                <div class="results-stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Teams</span>
+                        <h3 id="totalTeams">0</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="results-stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="bi bi-trophy"></i>
+                    </div>
+
+                    <div>
+                        <span>Teams Scored</span>
+                        <h3 id="totalCorrect">0</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="results-stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="bi bi-plus-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Points Awarded</span>
+                        <h3 id="totalWrong">0</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="results-stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="bi bi-award"></i>
+                    </div>
+
+                    <div>
+                        <span>Highest Score</span>
+                        <h3 id="highestScore">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MANUAL SCORE MANAGEMENT -->
+            <div class="content-card">
+
+                <div class="content-card-header">
+
+                    <div>
+                        <h5>
+                            <i class="bi bi-pencil-square me-2"></i>
+                            Award Points
+                        </h5>
+
+                        <p>
+                            Click the button to award 5 points to a team.
+                        </p>
+                    </div>
+
+                    <span class="live-badge">
+                        <span></span>
+                        ADMIN CONTROL
+                    </span>
+
+                </div>
+
+
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Each click awards <strong>5 points</strong> to the selected team.
+                    The score will be saved in the database.
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table results-table">
+
+                        <thead>
+                            <tr>
+                                <th>TEAM NAME</th>
+                                <th>TEAM CODE</th>
+                                <th>ROUND SCORE</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="teamsScoreTableBody">
+
+                            <tr>
+                                <td colspan="4" class="text-center py-4">
+                                    Select a competition and round.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- CURRENT ROUND LEADERBOARD -->
+            <div class="content-card">
+
+                <div class="content-card-header">
+
+                    <div>
+                        <h5>
+                            <i class="bi bi-bar-chart-line me-2"></i>
+                            Round Leaderboard
+                        </h5>
+
+                        <p>
+                            Current round team rankings.
+                        </p>
+                    </div>
+
+                    <span class="live-badge">
+                        <span></span>
+                        ROUND SCORES
+                    </span>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table results-table">
+
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>TEAM NAME</th>
+                                <th>ROUND SCORE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resultsTableBody">
+
+                            <tr>
+                                <td colspan="3" class="text-center py-4">
+                                    No scores available.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- OVERALL LEADERBOARD -->
+            <div class="content-card">
+
+                <div class="content-card-header">
+
+                    <div>
+                        <h5>
+                            <i class="bi bi-trophy-fill me-2"></i>
+                            Overall Leaderboard
+                        </h5>
+
+                        <p>
+                            Cumulative scores from all completed rounds.
+                        </p>
+                    </div>
+
+                    <span class="live-badge">
+                        <span></span>
+                        OVERALL SCORES
+                    </span>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table results-table">
+
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>TEAM NAME</th>
+                                <th>ROUND 1</th>
+                                <th>ROUND 2</th>
+                                <th>ROUND 3</th>
+                                <th>TOTAL MARKS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="roundResultsTableBody">
+
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    Select a competition to view overall scores.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="admin-footer">
+                © 2026 BRAIN BATTLE. All Rights Reserved.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../js/admin.js"></script>
+
+<script src="../js/results.js"></script>
+
+</body>
+</html>
